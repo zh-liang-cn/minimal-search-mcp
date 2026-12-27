@@ -18,8 +18,10 @@
 自带多客户端安装命令（CLI 入口 `minimal-search-mcp`）：
 
 ```bash
-# 先安装 Python 包（也可 uv tool install /path/to/minimal-search-mcp）
-pip install /path/to/minimal-search-mcp
+# 先安装 Python 包：直接从 GitHub 安装
+uv tool install git+https://github.com/zh-liang-cn/minimal-search-mcp.git
+# 或不用 uv 的话：pip install git+https://github.com/zh-liang-cn/minimal-search-mcp.git
+# 本地源码调试安装：pip install /path/to/minimal-search-mcp
 
 # 默认自动检测并安装到本机所有已支持的客户端（freehand / codex / pi / claude）
 minimal-search-mcp install
