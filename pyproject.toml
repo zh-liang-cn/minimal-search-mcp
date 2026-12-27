@@ -1,0 +1,19 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "search-freehand-mcp"
+version = "0.1.0"
+description = "Generic web_search / web_fetch MCP server (currently provider: DeepSeek Search only)"
+requires-python = ">=3.10"
+dependencies = [
+    "mcp>=1.8,<2",
+    "requests>=2.31",
+]
+
+[project.scripts]
+search-freehand-mcp = "search_freehand.server:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/search_freehand"]
