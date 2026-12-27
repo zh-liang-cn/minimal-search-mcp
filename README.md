@@ -1,4 +1,4 @@
-# search-freehand-plugin
+# minimal-search-mcp
 
 通用网页搜索/抓取 MCP server（stdio），适用于 FreeHand、Codex、Claude Code、pi、Cursor、VS Code 等任意支持 MCP 的客户端。
 
@@ -6,7 +6,7 @@
 
 > **目前仅支持 `deepseek` 这一种 search provider**（DeepSeek 自研搜索引擎的
 > [Search / Fetch 接口](https://api-docs.deepseek.com/zh-cn/guides/search/)）。
-> 代码中已按 provider 注册表抽象（`src/search_freehand/providers/`），后续可扩展其他 provider。
+> 代码中已按 provider 注册表抽象（`src/minimal_search/providers/`），后续可扩展其他 provider。
 
 ## 工具
 
@@ -15,30 +15,30 @@
 
 ## 安装到 MCP 客户端
 
-自带多客户端安装命令（CLI 入口 `search-freehand-mcp`）：
+自带多客户端安装命令（CLI 入口 `minimal-search-mcp`）：
 
 ```bash
-# 先安装 Python 包（也可 uv tool install /path/to/search-freehand-plugin）
-pip install /path/to/search-freehand-plugin
+# 先安装 Python 包（也可 uv tool install /path/to/minimal-search-mcp）
+pip install /path/to/minimal-search-mcp
 
 # 默认自动检测并安装到本机所有已支持的客户端（freehand / codex / pi / claude）
-search-freehand-mcp install
+minimal-search-mcp install
 
 # 只装到指定客户端（可重复或逗号分隔）
-search-freehand-mcp install --client freehand --client codex
+minimal-search-mcp install --client freehand --client codex
 
 # 查看各客户端状态 / 卸载
-search-freehand-mcp status
-search-freehand-mcp remove --client pi
+minimal-search-mcp status
+minimal-search-mcp remove --client pi
 ```
 
-不带参数直接运行 `search-freehand-mcp` 就是标准 MCP stdio server。Cursor / VS Code / 其他客户端手动在 `mcp.json` 里加：
+不带参数直接运行 `minimal-search-mcp` 就是标准 MCP stdio server。Cursor / VS Code / 其他客户端手动在 `mcp.json` 里加：
 
 ```json
 {
   "mcpServers": {
     "search": {
-      "command": "/path/to/search-freehand-mcp"
+      "command": "/path/to/minimal-search-mcp"
     }
   }
 }

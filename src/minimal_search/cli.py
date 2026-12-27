@@ -1,13 +1,13 @@
-"""search-freehand-mcp CLI：默认启动 stdio MCP server，也可注册到各 MCP 客户端。
+"""minimal-search-mcp CLI：默认启动 stdio MCP server，也可注册到各 MCP 客户端。
 
 用法:
-  search-freehand-mcp                           # 启动 MCP server (stdio)
-  search-freehand-mcp install [--client X]...    # 注册到客户端（默认全部已安装客户端）
-  search-freehand-mcp remove [--client X]...     # 从客户端移除
-  search-freehand-mcp status [--client X]...     # 检查注册与工具可用性
+  minimal-search-mcp                           # 启动 MCP server (stdio)
+  minimal-search-mcp install [--client X]...    # 注册到客户端（默认全部已安装客户端）
+  minimal-search-mcp remove [--client X]...     # 从客户端移除
+  minimal-search-mcp status [--client X]...     # 检查注册与工具可用性
 
 --client 可选值: freehand, codex, pi, claude（可重复或用逗号分隔，默认自动检测本机已装的）
-其他 MCP 客户端（Cursor、VS Code 等）用标准 stdio 配置指向 search-freehand-mcp 即可。
+其他 MCP 客户端（Cursor、VS Code 等）用标准 stdio 配置指向 minimal-search-mcp 即可。
 """
 from __future__ import annotations
 
@@ -16,8 +16,8 @@ import subprocess
 import sys
 from pathlib import Path
 
-SERVER_NAME = "search"
-LEGACY_NAMES = ("ds-search-mcp",)
+SERVER_NAME = "minimal-search"
+LEGACY_NAMES = ("ds-search-mcp", "search")
 CLIENT_NAMES = ("freehand", "codex", "pi", "claude")
 
 
@@ -66,16 +66,16 @@ def _parse_clients(argv: list[str]) -> tuple[list[str] | None, list[str]]:
 
 
 def _self_command() -> list[str]:
-    found = shutil.which("search-freehand-mcp")
+    found = shutil.which("minimal-search-mcp")
     if found:
         return [found]
     exe = Path(sys.argv[0]).resolve()
-    if exe.is_file() and exe.name == "search-freehand-mcp":
+    if exe.is_file() and exe.name == "minimal-search-mcp":
         return [str(exe)]
     root = Path(__file__).resolve().parents[2]
     if (root / "pyproject.toml").is_file():
-        return [_find_bin("uv"), "run", "--project", str(root), "search-freehand-mcp"]
-    return [sys.executable, "-m", "search_freehand.server"]
+        return [_find_bin("uv"), "run", "--project", str(root), "minimal-search-mcp"]
+    return [sys.executable, "-m", "minimal_search.server"]
 
 
 def _add_cmd(client: str) -> list[str]:
@@ -147,7 +147,7 @@ def main() -> None:
         sys.exit(
             {"install": install, "remove": remove, "status": status}[args[0]](clients)
         )
-    from search_freehand.server import main as serve
+    from minimal_search.server import main as serve
 
     serve()
 

@@ -6,9 +6,9 @@ from __future__ import annotations
 
 from mcp.server.fastmcp import FastMCP
 
-from search_freehand.providers import get_provider
+from minimal_search.providers import get_provider
 
-mcp = FastMCP("web-search")
+mcp = FastMCP("minimal-search")
 
 
 @mcp.tool()
