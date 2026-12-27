@@ -86,12 +86,14 @@ def status() -> int:
 
 def main() -> None:
     args = sys.argv[1:]
-    if not args or args[0] in ("-h", "--help"):
+    if args and args[0] in ("-h", "--help"):
         print(__doc__)
         return
-    if args[0] in ("install", "remove", "status"):
+    if args and args[0] in ("install", "remove", "status"):
         sys.exit({"install": install, "remove": remove, "status": status}[args[0]]())
-    sys.exit(f"未知命令: {args[0]}（可选 install / remove / status）")
+    # 无参数时启动标准 MCP stdio server
+    from search_freehand.server import main as serve
+    serve()
 
 
 if __name__ == "__main__":
