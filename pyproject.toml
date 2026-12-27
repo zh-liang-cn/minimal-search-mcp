@@ -13,7 +13,7 @@ dependencies = [
 ]
 
 [project.scripts]
-search-freehand-mcp = "search_freehand.server:main"
+search-freehand-mcp = "search_freehand.cli:main"
 
 [tool.hatch.build.targets.wheel]
 packages = ["src/search_freehand"]
